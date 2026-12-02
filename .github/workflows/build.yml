@@ -1,0 +1,29 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: sort files
+        run: |
+          J=src/main/java/dev/haze
+          R=src/main/resources
+          mkdir -p $J/mixin $R/assets/haze/post_effect $R/assets/haze/shaders/post
+          mv Config.java Haze.java MenuScreen.java $J/
+          mv FogRendererMixin.java GameRendererAccessor.java $J/mixin/
+          mv fabric.mod.json haze.mixins.json $R/
+          mv saturation_*.json $R/assets/haze/post_effect/
+          mv saturation_*.fsh $R/assets/haze/shaders/post/
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - run: gradle build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: haze-jar
+          path: build/libs/*.jar
