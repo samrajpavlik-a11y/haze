@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.haze.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["FogRendererMixin", "GameRendererAccessor"],
+  "injectors": { "defaultRequire": 1 }
+}
